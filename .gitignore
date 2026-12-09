@@ -1,0 +1,4 @@
+# Local-only: Claude settings, the playbook folder, partial downloads
+.claude/
+Claude-Code-Playbook/
+*.zmdownload
