@@ -2,3 +2,5 @@
 .claude/
 Claude-Code-Playbook/
 *.zmdownload
+node_modules/
+dist/

@@ -4,27 +4,36 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-`Yasmine Kamar Website.html` is Yasmine Kamar's personal one-page website: a single, self-contained static HTML file. There is no build step, package manager, linter or test suite. To preview it, open the file in a browser (or the built-in browser pane). It is not a git repository.
+Yasmine Kamar's personal one-page website, a Vite web app (vanilla HTML/CSS/JS, no framework). It was converted from the single-file `Yasmine Kamar Website.html`. That file is kept as the original reference and is **no longer the source**: edit `index.html` and `src/`.
 
-The site appears to be published as the public artifact "Yasmine Kamar" (slug `4b2b51a0-bb47-40fd-a86c-27c07683c2dd`). Before republishing, check the slug with `get_artifact`. The page is **public**, so any republish needs `shared_live: "public"` and the artifact title. Edits to the local file do not go live until it is republished.
+## Commands
 
-Other contents of this folder are not part of the site: `Claude-Code-Playbook/` (a `sanity-check` skill and two inspiration screenshots) and `kanban.html.zmdownload` (an empty, partial download).
+```powershell
+npm install          # if the npm cache errors with EEXIST/EBADF, add: --cache <a fresh folder>
+npm run dev          # dev server on http://localhost:5173 (also: .claude/launch.json "website")
+npm run build        # production build to dist/
+npm run preview      # serve the built dist/
+```
 
-## File structure
+There is no linter or test suite. "Working" means `npm run build` succeeds and the dev page loads with no console errors.
 
-Everything is inline: CSS, an SVG icon sprite, the portrait and one small script.
+## Structure
 
-- **Lines 10–14** hold the design brief as a CSS comment (voice, idea, picture, colour/type, layout). Treat it as the spec for the page and keep changes consistent with it.
-- **`:root` (line 15)** defines all brand tokens: `--green`, `--teal`, `--teal-deep`, `--sand`, `--sage`, `--surface`, `--raised`, `--ink`, `--muted`, `--line`, `--display` (Newsreader 500), `--sans` (Inter 400/500). Use tokens only. Hard-coded hex values appear only inside the river SVG.
-- **Icon sprite (line 36)** is a hidden `<svg>` of `<symbol id="i-*">` (tilapia, wheat, sprout, cpu, factory, award…). Use icons with `<svg class="i g|w"><use href="#i-name"/></svg>`. Add `g` for green or `w` for teal/water.
-- **Each section is preceded by its own `<style>` block.** Section CSS sits next to its markup and is not centralised. Order: header/nav → `#hero` → `#about` (the one sand band) → `#beliefs` (sage) → `#built` (cards + Recognition) → `#now` → `#boards` → `#values` → river banner → `#contact` (green) → footer.
-- **Line 89 is a ~98 KB base64 JPEG** (the hero portrait). Never read the whole file in one go. Read around line 89 with offset/limit, or grep. To replace the photo, swap only that `src`.
-- **Line 211** is the animated "Nile" river banner with swimming tilapia (`.swim` keyframes). It is the page's only decorative divider.
-- **Script (lines 225–231)** only toggles the `.scrolled` border on the sticky header.
+- **`index.html`** holds all the markup. It keeps the hidden SVG icon sprite (`<symbol id="i-*">`, used as `<svg class="i g|w"><use href="#i-name"/></svg>`, where `g` is green and `w` is teal) and the animated "Nile" river banner. Both must stay inline in the HTML, because `<use href="#…">` only works within the same document.
+- **`src/styles.css`** contains the original per-section `<style>` blocks, concatenated in page order. The first block holds the design brief comment and the `:root` brand tokens (`--green`, `--teal`, `--sand`, `--sage`, `--surface`, `--ink`, `--muted`, `--line`, `--display` Newsreader 500, `--sans` Inter). Use tokens only and keep changes consistent with the brief.
+- **`src/main.js`** only toggles the `.scrolled` border on the sticky header.
+- **`public/portrait.jpg`** is the hero portrait, served at `/portrait.jpg`.
+
+Section order is: header/nav → `#hero` → `#about` (the one sand band) → `#beliefs` → `#built` → `#now` → `#boards` → `#values` → river → `#contact` → footer. Nav anchors must match section `id`s.
 
 ## Conventions
 
-- Layout: content width 1200px (`.wrap`), sections use `.sec` (64px block padding). Grids use `auto-fit`/`minmax(min(100%,Npx),1fr)` and stack below 760px. Nav links hide below 860px.
-- Nav anchors in the header must match section `id`s. Update both when adding or renaming a section.
-- Accessibility is deliberate: `aria-hidden` on decorative SVGs, `:focus-visible` outline, 44px minimum button height, and `prefers-reduced-motion` disables all animation. Keep these intact.
-- Copy is first person, warm and plain. Any text written in Yasmine's name should follow the `yasmine-voice` skill, and colour, font and layout choices should follow the `yasmine-brand` skill. Facts (figures, awards, roles) must come from what is already on the page or from Yasmine. Do not invent them.
+- Layout: content width 1200px (`.wrap`), `.sec` sections, `auto-fit`/`minmax(min(100%,Npx),1fr)` grids that stack below 760px. Nav links hide below 860px.
+- Keep the accessibility features: `aria-hidden` on decorative SVGs, `:focus-visible`, 44px minimum buttons, and `prefers-reduced-motion` turning off the swimming-fish animation.
+- Copy is first person, warm and plain. Text in Yasmine's name should follow the `yasmine-voice` skill, and visual choices the `yasmine-brand` skill. Never invent facts, figures or awards.
+
+## Deployment and backend
+
+- GitHub: public repo `yaskamar/yasmines-website`. Git is not installed locally, so files are uploaded with `gh api` (contents API). Never upload `node_modules/`, `dist/`, `.claude/` or any secret key.
+- Supabase project "Yasmine's Website" (ref `ucacijjvefsszpriujzr`) is reserved for this app's backend, but nothing uses it yet. Only the publishable/anon key may go in client code.
+- The site is also published as the **public** claude.ai artifact "Yasmine Kamar" (slug `4b2b51a0-bb47-40fd-a86c-27c07683c2dd`). Republishing needs a single self-contained HTML, so inline the CSS/JS/image again (or use `publish_files` with the built `dist/`), and confirm with Yasmine first.
