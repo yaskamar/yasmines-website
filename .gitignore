@@ -4,3 +4,5 @@ Claude-Code-Playbook/
 *.zmdownload
 node_modules/
 dist/
+.env.local
+.env.*.local
