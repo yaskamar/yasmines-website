@@ -101,5 +101,19 @@ a{color:var(--teal)}a:hover{color:var(--teal-deep)}
 .contact .btn.ghost:hover{background:var(--teal-deep);border-color:var(--teal-deep);color:var(--on-green)}
 .contact .addr{font-size:14px;line-height:22px;margin-top:16px;color:var(--on-green)}
 .contact a.plain{color:var(--on-green)}
+.contact :focus-visible{outline-color:var(--on-green)}
+.cform{display:grid;gap:16px;max-width:720px;margin-bottom:40px}
+.cform .f2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}
+.fld{display:grid;gap:8px;font:500 14px/20px var(--sans)}
+.fld input,.fld textarea{font:400 16px/24px var(--sans);color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-height:44px;width:100%}
+.fld textarea{resize:vertical;min-height:132px}
+.fld input:focus-visible,.fld textarea:focus-visible{outline-offset:2px}
+.fld [aria-invalid="true"]{border-color:var(--sand);box-shadow:0 0 0 2px var(--sand)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.fact{display:flex;flex-wrap:wrap;align-items:center;gap:16px}
+.cform button[disabled]{opacity:.7;cursor:progress}
+.fstatus{font-size:14px;line-height:22px}
+.fstatus.err{color:var(--sand);font-weight:500}
+.contact p.alt{font-size:14px;line-height:22px;margin-bottom:12px}
 footer{background:var(--green);color:var(--on-green);border-top:1px solid rgba(250,247,240,.2)}
 footer .wrap{padding-top:24px;padding-bottom:24px;font-size:14px;line-height:22px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
